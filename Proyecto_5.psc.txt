@@ -1,0 +1,166 @@
+// Proyecto 5 - Conversor de unidades
+
+SubProceso esValido <- EsDecimal(entrada)
+    Definir esValido, tieneDigito, tienePunto Como Logico;
+    Definir primerIndice, indice Como Entero;
+    Definir simbolo Como Caracter;
+
+    // Subcadena puede empezar en 0 o en 1 segun el perfil de PSeInt.
+    primerIndice <- 0;
+    Si Subcadena("01", 1, 1) = "0" Entonces
+        primerIndice <- 1;
+    FinSi
+
+    esValido <- Verdadero;
+    tieneDigito <- Falso;
+    tienePunto <- Falso;
+    indice <- primerIndice;
+
+    Mientras esValido Y indice < primerIndice + Longitud(entrada) Hacer
+        simbolo <- Subcadena(entrada, indice, indice);
+        Si simbolo >= "0" Y simbolo <= "9" Entonces
+            tieneDigito <- Verdadero;
+        SiNo
+            Si simbolo = "." Y No tienePunto Entonces
+                tienePunto <- Verdadero;
+            SiNo
+                esValido <- simbolo = "-" Y indice = primerIndice;
+            FinSi
+        FinSi
+        indice <- indice + 1;
+    FinMientras
+
+    esValido <- esValido Y tieneDigito;
+FinSubProceso
+
+SubProceso numero <- LeerNumero
+    Definir numero Como Real;
+    Definir entrada Como Caracter;
+    Definir esValido Como Logico;
+
+    Repetir
+        Leer entrada;
+        esValido <- EsDecimal(entrada);
+        Si No esValido Entonces
+            Escribir "Escribe un numero valido. Ejemplo: 2.5";
+        FinSi
+    Hasta Que esValido
+
+    numero <- ConvertirANumero(entrada);
+FinSubProceso
+
+SubProceso seleccion <- LeerOpcion(maximo)
+    Definir seleccion Como Entero;
+    Definir numero Como Real;
+    Definir esOpcion Como Logico;
+
+    Repetir
+        numero <- LeerNumero();
+        esOpcion <- Falso;
+        Si numero >= 0 Y numero <= maximo Entonces
+            esOpcion <- numero = Trunc(numero);
+        FinSi
+        Si No esOpcion Entonces
+            Escribir "Opcion invalida. Elige un entero de 0 a ", maximo, ".";
+        FinSi
+    Hasta Que esOpcion
+
+    seleccion <- Trunc(numero);
+FinSubProceso
+
+SubProceso resultado <- CalcularConversion(valor, factor, ajuste, origen)
+    Definir resultado Como Real;
+
+    // Para invertir la conversion, se deshacen la suma y la multiplicacion.
+    Si origen = 1 Entonces
+        resultado <- valor * factor + ajuste;
+    SiNo
+        resultado <- (valor - ajuste) / factor;
+    FinSi
+FinSubProceso
+
+SubProceso ConvertirUnidades(unidadA, unidadB, factor, ajuste)
+    Definir origen Como Entero;
+    Definir valor, resultado Como Real;
+    Definir unidadOrigen, unidadDestino Como Caracter;
+
+    Escribir "";
+    Escribir "Elige la unidad de origen";
+    Escribir "1. ", unidadA;
+    Escribir "2. ", unidadB;
+    Escribir "0. Volver";
+    origen <- LeerOpcion(2);
+
+    Si origen <> 0 Entonces
+        Si origen = 1 Entonces
+            unidadOrigen <- unidadA;
+            unidadDestino <- unidadB;
+        SiNo
+            unidadOrigen <- unidadB;
+            unidadDestino <- unidadA;
+        FinSi
+
+        Escribir "Ingresa el valor en ", unidadOrigen, " (usa punto decimal).";
+        valor <- LeerNumero();
+        resultado <- CalcularConversion(valor, factor, ajuste, origen);
+        Escribir "Resultado: ", valor, " ", unidadOrigen, " = ", resultado, " ", unidadDestino;
+    FinSi
+FinSubProceso
+
+SubProceso MenuLongitud
+    Definir seleccion Como Entero;
+
+    Escribir "";
+    Escribir "Elige la conversion de longitud";
+    Escribir "1. Metros y pulgadas";
+    Escribir "2. Kilometros y metros";
+    Escribir "0. Volver";
+    seleccion <- LeerOpcion(2);
+
+    Segun seleccion Hacer
+        1:
+            ConvertirUnidades("metros", "pulgadas", 1 / 0.0254, 0);
+        2:
+            ConvertirUnidades("kilometros", "metros", 1000, 0);
+    FinSegun
+FinSubProceso
+
+Proceso ConversorDeUnidades
+    Definir categoria Como Entero;
+
+    Repetir
+        Escribir "";
+        Escribir "CONVERSOR DE UNIDADES";
+        Escribir "1. Temperatura";
+        Escribir "2. Longitud";
+        Escribir "3. Peso";
+        Escribir "4. Volumen";
+        Escribir "5. Tiempo";
+        Escribir "6. Velocidad";
+        Escribir "7. Area";
+        Escribir "8. Energia";
+        Escribir "0. Salir";
+        categoria <- LeerOpcion(8);
+
+        Segun categoria Hacer
+            1:
+                ConvertirUnidades("grados Celsius", "grados Fahrenheit", 9 / 5, 32);
+            2:
+                MenuLongitud;
+            3:
+                ConvertirUnidades("kilogramos", "libras", 1 / 0.45359237, 0);
+            4:
+                ConvertirUnidades("litros", "mililitros", 1000, 0);
+            5:
+                ConvertirUnidades("horas", "minutos", 60, 0);
+            6:
+                ConvertirUnidades("km/h", "m/s", 1 / 3.6, 0);
+            7:
+                ConvertirUnidades("hectareas", "metros cuadrados", 10000, 0);
+            8:
+                ConvertirUnidades("kilojulios", "julios", 1000, 0);
+        FinSegun
+    Hasta Que categoria = 0
+
+    Escribir "Fin del conversor.";
+FinProceso
