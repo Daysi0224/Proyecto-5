@@ -134,18 +134,6 @@ Con eso ya queda funcionando en los dos sentidos, sin tocar nada más.
 - Se hace una conversión por vuelta: después de mostrar el resultado se regresa al menú principal.
 - Los textos del programa van sin tildes ni eñes para evitar problemas de codificación en la consola de PSeInt.
 
-## Capturas de pantalla
-
-<!-- Reemplaza estas rutas por tus capturas -->
-
-![Menú principal](capturas/menu-principal.png)
-
-![Conversión de temperatura](capturas/conversion-temperatura.png)
-
-![Validación de entrada](capturas/validacion.png)
-
-## Código fuente
-
 El código completo está en este gist: https://gist.github.com/Daysi0224/58a7fddb68246175515b4369ad191c4f
 
 ## Autor
